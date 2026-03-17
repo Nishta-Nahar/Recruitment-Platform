@@ -87,8 +87,8 @@ export default function JobRequirementsTab({ jobs, setJobs, inviteLinks, setInvi
                 <div style={{ padding: "20px", borderBottom: "1px solid #f3f4f6" }}>
                     <h2 style={{ fontFamily: "'Sora', sans-serif", fontSize: "15px", fontWeight: 600 }}>Post a Job</h2>
                 </div>
-                <div style={{ padding: "20px" }}>
-                    <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+                <div style={{ padding: "0px" }}>
+                    <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "16px"}}>
                         {error && <div style={{ background: "#fef2f2", color: "#dc2626", padding: "12px", borderRadius: "8px", fontSize: "13px", fontWeight: 500 }}>{error}</div>}
 
                         {/* Job Title */}
@@ -215,17 +215,9 @@ export default function JobRequirementsTab({ jobs, setJobs, inviteLinks, setInvi
                                              )}
 
                                              {inviteLinks[app._id] && (
-                                                <div style={{ background: "#f0fdf4", border: "1px solid #bbf7d0", padding: "10px", borderRadius: "8px" }}>
-                                                    <div style={{ fontSize: "12px", color: "#15803d", fontWeight: 500, marginBottom: "4px", display: "flex", alignItems: "center", gap: "4px" }}>
-                                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                                        Invite sent
-                                                    </div>
-                                                    <div style={{ fontSize: "11px", color: "#6b7280", wordBreak: "break-all", background: "white", padding: "6px", borderRadius: "6px", border: "1px solid #d1fae5", marginBottom: "6px" }}>
-                                                        {inviteLinks[app._id]}
-                                                    </div>
-                                                    <button onClick={() => copyToClipboard(inviteLinks[app._id])} style={{ width: "100%", background: "transparent", color: "#15803d", border: "1px solid #bbf7d0", padding: "6px", borderRadius: "6px", fontSize: "11px", cursor: "pointer", fontWeight: 500 }}>
-                                                        Copy Link
-                                                    </button>
+                                                <div style={{ background: "#f0fdf4", border: "1px solid #bbf7d0", padding: "10px", borderRadius: "8px", display: "flex", alignItems: "center", gap: "4px" }}>
+                                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                                    <span style={{ fontSize: "12px", color: "#15803d", fontWeight: 500 }}>Invite sent</span>
                                                 </div>
                                              )}
                                          </div>

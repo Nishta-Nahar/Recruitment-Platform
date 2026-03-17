@@ -135,6 +135,7 @@ export default function CandidatesTab({ candidates, interviews }: any) {
                             <th style={{ padding: "14px 20px", fontSize: "12px", fontWeight: 600, color: "#6b7280" }}>ATS Score</th>
                             <th style={{ padding: "14px 20px", fontSize: "12px", fontWeight: 600, color: "#6b7280" }}>Status</th>
                             <th style={{ padding: "14px 20px", fontSize: "12px", fontWeight: 600, color: "#6b7280" }}>Interview Score</th>
+                            <th style={{ padding: "14px 20px", fontSize: "12px", fontWeight: 600, color: "#6b7280" }}>Interview Date</th>
                             <th style={{ padding: "14px 20px", fontSize: "12px", fontWeight: 600, color: "#6b7280" }}>Action</th>
                         </tr>
                     </thead>
@@ -144,10 +145,17 @@ export default function CandidatesTab({ candidates, interviews }: any) {
                             const score = c.atsScore || 0
                             const statusColor = c.status === "Shortlisted" ? "#16a34a" : c.status === "Rejected" ? "#dc2626" : c.status === "Interview Invited" ? "#a855f7" : "#3b82f6"
                             const statusBg = c.status === "Shortlisted" ? "#dcfce7" : c.status === "Rejected" ? "#fee2e2" : c.status === "Interview Invited" ? "#f3e8ff" : "#eff6ff"
-                            
+
                             // Find related interview if exists
                             const relatedInterview = (interviews || []).find((i: any) => i.applicationId === c._id && i.status === "completed")
                             const interviewScore = relatedInterview?.report?.overallScore
+
+                            // Format completion date
+                            const completionDate = relatedInterview?.completedAt
+                                ? new Date(relatedInterview.completedAt).toLocaleDateString("en-US", {
+                                    year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"
+                                })
+                                : relatedInterview ? "In Progress" : "Not Attempted"
 
                             return (
                                 <tr key={c._id} style={{ background: bg, borderBottom: "1px solid #f3f4f6" }}>
@@ -176,6 +184,9 @@ export default function CandidatesTab({ candidates, interviews }: any) {
                                             <span style={{ fontSize: "12px", color: "#9ca3af" }}>—</span>
                                         )}
                                     </td>
+                                    <td style={{ padding: "14px 20px", fontSize: "12px", color: "#6b7280" }}>
+                                        {completionDate}
+                                    </td>
                                     <td style={{ padding: "14px 20px" }}>
                                         {(c.interviewId && c.status === "Interview Completed") || relatedInterview ? (
                                             <button
@@ -194,14 +205,22 @@ export default function CandidatesTab({ candidates, interviews }: any) {
                                             >
                                                 View Report
                                             </button>
-                                        ) : null}
+                                        ) : c.status === "Interview Invited" ? (
+                                            <span style={{ fontSize: "11px", fontWeight: 600, padding: "4px 10px", borderRadius: "6px", backgroundColor: "#f3e8ff", color: "#a855f7" }}>
+                                                Invite Sent
+                                            </span>
+                                        ) : (
+                                            <span style={{ fontSize: "11px", fontWeight: 600, padding: "4px 10px", borderRadius: "6px", backgroundColor: "#f3f4f6", color: "#6b7280" }}>
+                                                Not Invited
+                                            </span>
+                                        )}
                                     </td>
                                 </tr>
                             )
                         })}
                         {filtered.length === 0 && (
                             <tr>
-                                <td colSpan={6} style={{ textAlign: "center", padding: "40px", color: "#9ca3af", fontSize: "14px" }}>No candidates found.</td>
+                                <td colSpan={7} style={{ textAlign: "center", padding: "40px", color: "#9ca3af", fontSize: "14px" }}>No candidates found.</td>
                             </tr>
                         )}
                     </tbody>
